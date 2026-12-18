@@ -14,21 +14,18 @@
         }
     ],
     "require": {
-        "php": "^8.3",
-        "ibexa/core": "^5.0",
-        "ibexa/fieldtype-richtext": "^5.0",
-        "se7enxweb/legacy-bridge": "^5.0",
+        "php": ">=8.4",
+        "ibexa/core": "~6.0.x-dev",
+        "ibexa/fieldtype-richtext": "~6.0.x-dev",
+        "se7enxweb/legacy-bridge": "6.x-dev",
         "se7enxweb/ngsymfonytools": "v5.0.x-dev"
     },
     "replace": {
         "netgen/richtext-datatype-bundle": "self.version"
     },
     "autoload": {
-        "psr-4": { "Netgen\\Bundle\\RichTextDataTypeBundle\\": "" }
-    },
-    "extra": {
-        "branch-alias": {
-            "dev-5.x": "5.0.x-dev"
+        "psr-4": {
+            "Netgen\\Bundle\\RichTextDataTypeBundle\\": ""
         }
     }
 }
