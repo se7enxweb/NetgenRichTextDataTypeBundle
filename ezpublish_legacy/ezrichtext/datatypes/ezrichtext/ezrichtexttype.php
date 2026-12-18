@@ -2,7 +2,7 @@
 
 use Ibexa\FieldTypeRichText\FieldType\RichText\Type;
 use Ibexa\FieldTypeRichText\FieldType\RichText\Value;
-use Ibexa\Contracts\Core\Repository\Values\Content\Relation;
+use Ibexa\Contracts\Core\Repository\Values\Content\RelationType;
 use Ibexa\Contracts\Core\Repository\Exceptions\InvalidArgumentException;
 use Ibexa\Core\Repository\Values\ContentType\FieldDefinition;
 
@@ -224,13 +224,13 @@ class eZRichTextType extends eZDataType
             $relations = $this->fieldType->getRelations($attribute->content());
 
             $linkedObjectIds = array_merge(
-                $relations[Relation::LINK]['contentIds'],
-                $this->getObjectIdsForNodeIds($relations[Relation::LINK]['locationIds'])
+                $relations[RelationType::LINK->value]['contentIds'],
+                $this->getObjectIdsForNodeIds($relations[RelationType::LINK->value]['locationIds'])
             );
 
             $embeddedObjectIds = array_merge(
-                $relations[Relation::EMBED]['contentIds'],
-                $this->getObjectIdsForNodeIds($relations[Relation::EMBED]['locationIds'])
+                $relations[RelationType::EMBED->value]['contentIds'],
+                $this->getObjectIdsForNodeIds($relations[RelationType::EMBED->value]['locationIds'])
             );
 
             if (!empty($linkedObjectIds)) {
