@@ -15,9 +15,9 @@
     ],
     "require": {
         "php": ">=8.4",
-        "ibexa/core": "~6.0.x-dev",
-        "ibexa/fieldtype-richtext": "~6.0.x-dev",
-        "se7enxweb/legacy-bridge": "6.x-dev",
+        "ibexa/core": "^6.0",
+        "ibexa/fieldtype-richtext": "^6.0",
+        "se7enxweb/legacy-bridge": "^6.0",
         "se7enxweb/ngsymfonytools": "v5.0.x-dev"
     },
     "replace": {
