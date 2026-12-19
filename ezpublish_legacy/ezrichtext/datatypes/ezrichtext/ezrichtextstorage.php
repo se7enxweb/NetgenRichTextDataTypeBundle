@@ -37,6 +37,11 @@ class eZRichTextStorage
     {
         $this->container = ezpKernel::instance()->getServiceContainer();
 
+        // A legacy script started without the Symfony kernel has no service container.
+        if (!$this->container) {
+            return;
+        }
+
         $this->fieldType = $this->container->get(Type::class);
         $this->contentHandler = $this->container->get(Handler::class);
         $this->externalStorage = $this->container->get(RichTextStorage::class);
@@ -55,6 +60,10 @@ class eZRichTextStorage
 
     public function storeFieldData(eZContentObjectAttribute $objectAttribute, Value $value)
     {
+        if (!$this->fieldType || !$this->externalStorage) {
+            return $value;
+        }
+
         $versionInfo = $this->getVersionInfo(
             $objectAttribute->attribute('contentobject_id'),
             $objectAttribute->attribute('version')
@@ -69,6 +78,10 @@ class eZRichTextStorage
 
     public function getFieldData(eZContentObjectAttribute $objectAttribute, Value $value)
     {
+        if (!$this->fieldType || !$this->externalStorage) {
+            return $value;
+        }
+
         $versionInfo = $this->getVersionInfo(
             $objectAttribute->attribute('contentobject_id'),
             $objectAttribute->attribute('version')
@@ -83,6 +96,10 @@ class eZRichTextStorage
 
     public function deleteFieldData(eZContentObjectAttribute $objectAttribute, $version = null)
     {
+        if (!$this->externalStorage) {
+            return;
+        }
+
         $versionNos = array($version);
         $fieldIds = array((int)$objectAttribute->attribute('id'));
 
