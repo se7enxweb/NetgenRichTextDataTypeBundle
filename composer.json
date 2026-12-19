@@ -15,8 +15,8 @@
     ],
     "require": {
         "php": ">=8.4",
-        "ibexa/core": "^6.0",
-        "ibexa/fieldtype-richtext": "^6.0",
+        "se7enxweb/exponential-platform-dxp-core": "^6.0.0.2",
+        "se7enxweb/fieldtype-richtext": "^6.0.0.1",
         "se7enxweb/legacy-bridge": "^6.0",
         "se7enxweb/ngsymfonytools": "v5.0.x-dev"
     },
