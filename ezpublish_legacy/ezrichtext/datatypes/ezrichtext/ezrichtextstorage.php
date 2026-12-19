@@ -3,6 +3,8 @@
 use Ibexa\FieldTypeRichText\FieldType\RichText\Type;
 use Ibexa\FieldTypeRichText\FieldType\RichText\Value;
 use Ibexa\FieldTypeRichText\FieldType\RichText\RichTextStorage;
+use Ibexa\FieldTypeRichText\RichText\DOMDocumentLoader;
+use Ibexa\Contracts\FieldTypeRichText\RichText\DOMDocumentLoaderInterface;
 use Ibexa\Contracts\Core\Persistence\Content\Field;
 use Ibexa\Contracts\Core\Persistence\Content\Handler;
 use Ibexa\Contracts\Core\Persistence\Content\VersionInfo;
@@ -51,11 +53,26 @@ class eZRichTextStorage
         // own write lock and fails with "database is locked"). Use the same storage logic with a
         // gateway that runs on the legacy connection.
         if ($this->externalStorage instanceof RichTextStorage) {
+            $logger = $this->container->has('logger') ? $this->container->get('logger') : null;
             $this->externalStorage = new RichTextStorage(
                 new eZRichTextLegacyStorageGateway(new eZRichTextLegacyUrlGateway()),
-                $this->container->has('logger') ? $this->container->get('logger') : null
+                $this->getDomDocumentLoader($logger),
+                $logger
             );
         }
+    }
+
+    /**
+     * The XML loader the platform's RichTextStorage takes since fieldtype-richtext 6: the
+     * container's service when it is public, otherwise one of its own on the same logger.
+     */
+    private function getDomDocumentLoader($logger): DOMDocumentLoaderInterface
+    {
+        if ($this->container->has(DOMDocumentLoaderInterface::class)) {
+            return $this->container->get(DOMDocumentLoaderInterface::class);
+        }
+
+        return new DOMDocumentLoader($logger);
     }
 
     public function storeFieldData(eZContentObjectAttribute $objectAttribute, Value $value)
