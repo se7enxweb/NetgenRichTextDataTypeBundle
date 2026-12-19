@@ -149,9 +149,32 @@ class eZRichTextType extends eZDataType
 
         $value = trim($http->postVariable($base . self::RICH_TEXT_VARIABLE . $objectAttributeId));
 
-        $objectAttribute->setContent(new Value($value));
+        $objectAttribute->setContent(self::createValue($value));
 
         return true;
+    }
+
+    /**
+     * Builds a RichText value from the stored XML. Since fieldtype-richtext 6 the Value takes a
+     * DOMDocument only; an empty string or null gives the empty value, as the string the Value
+     * used to accept did.
+     *
+     * @param string|DOMDocument|null $xml
+     */
+    private static function createValue($xml): Value
+    {
+        if ($xml instanceof DOMDocument) {
+            return new Value($xml);
+        }
+
+        if ($xml === null || trim((string) $xml) === '') {
+            return new Value();
+        }
+
+        $document = new DOMDocument();
+        $document->loadXML((string) $xml);
+
+        return new Value($document);
     }
 
     /**
@@ -184,7 +207,7 @@ class eZRichTextType extends eZDataType
      */
     public function objectAttributeContent($objectAttribute)
     {
-        $value = new Value($objectAttribute->attribute(self::RICH_TEXT_FIELD));
+        $value = self::createValue($objectAttribute->attribute(self::RICH_TEXT_FIELD));
 
         if (!$this->storage) {
             return $value;
