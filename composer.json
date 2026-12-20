@@ -1,6 +1,6 @@
 {
-    "name": "netgen/richtext-datatype-bundle",
-    "description": "Netgen RichText datatype bundle allows eZ Publish Legacy to work with rich text (ezrichtext) field type available in Ibexa OSS",
+    "name": "se7enxweb/richtext-datatype-bundle",
+    "description": "Rich text (ezrichtext) datatype for the Exponential 6 (Legacy) kernel of Exponential Platform Legacy 3.x (eZ Platform 3.3): the legacy administration edits and publishes content with a rich text field.",
     "license": "GPL-2.0-only",
     "type": "ezplatform-bundle",
     "authors": [
@@ -10,14 +10,20 @@
         }
     ],
     "require": {
+        "php": "^7.3 || ^8.0",
         "se7enxweb/ngsymfonytools": "^4.0"
     },
+    "replace": {
+        "netgen/richtext-datatype-bundle": "self.version"
+    },
     "autoload": {
-        "psr-4": { "Netgen\\Bundle\\RichTextDataTypeBundle\\": "" }
+        "psr-4": {
+            "Netgen\\Bundle\\RichTextDataTypeBundle\\": ""
+        }
     },
     "extra": {
         "branch-alias": {
-            "dev-master": "2.0.x-dev"
+            "dev-3.x": "3.0.x-dev"
         }
     }
 }
