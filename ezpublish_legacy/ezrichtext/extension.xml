@@ -2,7 +2,7 @@
 <software>
     <metadata>
         <name>eZ Rich Text</name>
-        <version>//autogentag//</version>
+        <version>3.0.1</version>
         <copyright>Copyright (C) 2016 Netgen d.o.o.</copyright>
         <license>//EZP_LICENSE//</license>
         <info_url>http://www.netgenlabs.com</info_url>
