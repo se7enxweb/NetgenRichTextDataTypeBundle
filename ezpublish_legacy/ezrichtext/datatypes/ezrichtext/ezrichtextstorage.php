@@ -125,10 +125,10 @@ class eZRichTextStorage
     {
         return new VersionInfo(
             array(
-                'versionNo' => $versionNo,
+                'versionNo' => (int)$versionNo,
                 'contentInfo' => new ContentInfo(
                     array(
-                        'id' => $contentId,
+                        'id' => (int)$contentId,
                     )
                 ),
             )
