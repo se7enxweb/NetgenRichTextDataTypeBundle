@@ -14,8 +14,9 @@
         }
     ],
     "require": {
-        "ibexa/core": "^4.4",
-        "netgen/ngsymfonytools": "^2.0"
+        "se7enxweb/exponential-platform-dxp-core": "^4.6.33.1",
+        "se7enxweb/fieldtype-richtext": "^4.6.33.1",
+        "se7enxweb/ngsymfonytools": "^4.0"
     },
     "replace": {
         "netgen/richtext-datatype-bundle": "self.version"
